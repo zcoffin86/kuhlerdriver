@@ -1,0 +1,29 @@
+simply type "make".
+
+you will require the following extra libraries:
+
+libusb-1.0-0-dev
+
+if unresolved references to sem_wait show up, AND you are running ubuntu 12.04:
+	sudo apt-get install libpthread-stubs0-dev
+
+INSTALL the following udev rule: [I suggest /etc/udev/rules.d/10-kuhler.rules]
+
+# antec kuhler 920 
+SUBSYSTEM=="usb", ATTR{idVendor}=="2433", ATTR{idProduct}=="b111", GROUP="kuhler"
+
+# antec kuhler 920-v4 -- UNTSTED! 
+SUBSYSTEM=="usb", ATTR{idVendor}=="2433", ATTR{idProduct}=="b200", GROUP="kuhler"
+
+
+to run on BOOTUP:
+SUBSYSTEM=="usb", ATTR{idVendor}=="2433", ATTR{idProduct}=="b111", GROUP="kuhler", RUN+=/var/local/kuhlerd
+
+
+Notes:
+	in order for non-root users to use kuhler_ctl and kuhler_d, the above device rules must be installed in udev [as above]. Additionally, the following must be done [most of this is done by the install script]
+
+	- SETGID must be applied to kuhlerd
+	- /var/local/kuhlerd should have group ownership of kuhler
+	- the "main" user should be a member of the kuhler group
+ 

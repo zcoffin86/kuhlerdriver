@@ -1,0 +1,20 @@
+20 25
+30 35
+40 65
+45 75
+50 85
+60 100
+############################################################################
+# only 6 entries are allowed
+# comments must be at the END of the file
+# entry format is:
+# liquid_temperature_in_deg_c fan_speed_in_percent
+# ie:
+# 20 25 
+# 20 degrees C ,  25% fan speed
+# there MUST be a total of 6 points, no more, no less
+# point 1 must have an entry of 20 degrees/C
+# point 6 must have an entry of 60 degrees/C and 100% fan_speed
+# points BETWEEN 1 and 6, must have an INCREASE of temperature and FAN_SPEED
+# ie: point 2 can not be lower in deg/c or fan_speed in releation to point 1
+############################################################################

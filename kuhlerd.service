@@ -1,0 +1,14 @@
+[Unit]
+Description=Antec Kuhler H2O 920 Daemon
+After=multi-user.target
+
+[Service]
+Type=forking
+ExecStart=/usr/local/bin/kuhlerd
+ExecStartPost=/bin/sleep 1
+ExecStartPost=/usr/local/bin/kuhler_ctl -m1 -s 35 -f 55
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

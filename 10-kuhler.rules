@@ -1,0 +1,14 @@
+################################################
+# Part of kuhler_driver
+#
+# Antec Kuhler 920
+# 2433:b111 - v1.0
+# Thanks to "Checkmates"
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="2433", ATTR{idProduct}=="b111", GROUP="kuhler", RUN+="/var/local/kuhlerd"
+
+#RESERVED ENTRY for Kuhler V4, Pending Verification
+SUBSYSTEM=="usb", ATTR{idVendor}=="2433", ATTR{idProduct}=="b200", GROUP="kuhler", RUN+="/var/local/kuhlerd"
+
+#################################################
+

@@ -1,0 +1,34 @@
+CHANGELOG
+
+v0.1 : original version - beta
+
+v0.2 : tidied up makefile to be compliant /w ubuntu 12.04
+	- changed location of libusb-1.0 header to be compliant with debian
+	- added LED r/g/b color display in status
+	- added usage information "-h" switch
+
+v0.3 : fix race condition in kuhlerd - semaphore
+
+v0.4 : 
+	- added deg/C to deg/F conversion [only for temperature display]  
+	- added install option to makefile
+	- added syslog for messages so we don't clutter up the terminal -- check /var/log/messages or /var/log/syslog
+	- added version string for both daemon and control program
+        - fixed minor issue where mode_change causes incorrect fan speed display
+
+v0.41 : 
+	- removed linux/kernel.h from kuhler_920.c - not needed - better OSX compatibility
+
+v0.5 : 
+	- added udev rules template - thanks to "Checkmates"
+	- revised control packet, memory reduction
+	- reviesed led values - corruption issue
+	- added thread to do "real time monitoring" / histograms for temperature and fan speed
+	- better MacOS Compatibility - fork() implementation - thanks to "Checkmates" 
+	- added V4 kuhler to headers - pending verification
+
+v0.6 : 
+	- Makefile mods for easier installation
+	- added umask
+	- added RUN statement to rules for udev
+ 	- added BETA Support for V4 of Kuhler : 2433:b200 USB VID/PID Combination	
