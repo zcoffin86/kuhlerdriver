@@ -33,6 +33,7 @@
 #include <errno.h>
 #include <signal.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -77,6 +78,7 @@ struct kuhler_data* kd_ptr;
 // MUTEX Lock
 pthread_mutex_t kuhler_mutex;
 
+int send_status_packet(int mode, struct kuhler_data* kd);
 static void* update_thread(void* ptr) {
 	while (1) {
 		send_status_packet(cp_ptr->mode,kd_ptr);
@@ -400,7 +402,7 @@ int kuhler_hw_version = -1;
 
 	// Alter UMASK
 	mode_t old_perms;
-	old_perms = umask();
+	old_perms = umask(022);
 	umask(0002);
 
 	// Init kd_ptr
